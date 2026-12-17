@@ -1,0 +1,63 @@
+weight,order,odd_part,tested,survivors,parities,orbits,signed_counts,conclusion,also_dyadic
+64,224,7,0,0,0,0,none,none,yes
+64,280,35,10,0,0,0,none,none,no
+64,292,73,1400,32,16,2,2-6,no proper,no
+64,308,77,3,0,0,0,none,none,no
+64,340,85,8790,16,8,1,4,no proper,no
+64,360,45,126,0,0,0,none,none,no
+64,364,91,1344,0,0,0,none,none,no
+64,368,23,0,0,0,0,none,none,yes
+64,376,47,0,0,0,0,none,none,no
+64,392,49,0,0,0,0,none,none,no
+64,440,55,0,0,0,0,none,none,no
+64,448,7,0,0,0,0,none,none,yes
+64,476,119,60,0,0,0,none,none,no
+64,508,127,7801776,234,162,9,2-2-2-2-2-2-2-4-8,no proper,no
+64,532,133,0,0,0,0,none,none,no
+64,540,135,336,0,0,0,none,none,no
+64,552,69,6,0,0,0,none,none,no
+64,560,35,10,0,0,0,none,none,yes
+64,568,71,0,0,0,0,none,none,no
+64,584,73,1400,32,16,2,2-6,no proper,no
+64,616,77,3,0,0,0,none,none,no
+64,632,79,0,0,0,0,none,none,no
+64,644,161,0,0,0,0,none,none,no
+64,660,165,1116,0,0,0,none,none,no
+64,680,85,8790,16,8,1,4,no proper,no
+64,700,175,58,0,0,0,none,none,no
+64,712,89,0,0,0,0,none,none,no
+64,720,45,126,0,0,0,none,none,yes
+64,728,91,1344,0,0,0,none,none,no
+64,736,23,0,0,0,0,none,none,yes
+64,752,47,0,0,0,0,none,none,yes
+64,760,95,0,0,0,0,none,none,no
+64,784,49,0,0,0,0,none,none,yes
+64,812,203,0,0,0,0,none,none,no
+64,824,103,0,0,0,0,none,none,no
+64,876,219,21336,32,16,2,2-6,no proper,no
+64,880,55,0,0,0,0,none,none,yes
+64,896,7,0,0,0,0,none,none,yes
+64,900,225,588,0,0,0,none,none,no
+64,920,115,0,0,0,0,none,none,no
+64,936,117,0,0,0,0,none,none,no
+64,952,119,60,0,0,0,none,none,no
+64,980,245,70,0,0,0,none,none,no
+256,368,23,0,0,0,0,none,none,no
+256,372,93,511960,0,0,0,none,none,no
+256,392,49,0,0,0,0,none,none,no
+256,420,105,1419020,0,0,0,none,none,no
+256,468,117,0,0,0,0,none,none,no
+256,496,31,0,0,0,0,none,none,no
+256,552,69,0,0,0,0,none,none,no
+256,588,147,160,0,0,0,none,none,no
+256,604,151,123480,20,10,1,6,no proper,no
+256,620,155,327120,0,0,0,none,none,no
+256,712,89,0,0,0,0,none,none,no
+256,736,23,0,0,0,0,none,none,yes
+256,744,93,511960,0,0,0,none,none,no
+256,752,47,0,0,0,0,none,none,no
+256,784,49,0,0,0,0,none,none,no
+256,840,105,1419020,0,0,0,none,none,no
+256,920,115,0,0,0,0,none,none,no
+256,936,117,0,0,0,0,none,none,no
+256,992,31,0,0,0,0,none,none,yes

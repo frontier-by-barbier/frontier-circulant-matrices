@@ -1,0 +1,82 @@
+{
+  "121": {
+    "order": 121,
+    "rows": 880,
+    "sha256": "959f004713a3820db02728224ce733a566a243e4ca539b294b8cfea0d241e37b",
+    "lifts": 44,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 2
+  },
+  "80": {
+    "order": 80,
+    "rows": 256,
+    "sha256": "127d64f8b9b6f4458bf319fbfdedb09f92063f2cc897e3c215227b82aee825a6",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "104": {
+    "order": 104,
+    "rows": 96,
+    "sha256": "ee98b751f046887347ad229f3ee794341784a339ff7bafabcc34f574848436d2",
+    "lifts": 64,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 8
+  },
+  "160": {
+    "order": 160,
+    "rows": 256,
+    "sha256": "1ead6db63dbc42b9f9dee5fdc3aa035bb496c12d89cbc43e585c72a164087122",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "182": {
+    "order": 182,
+    "rows": 384,
+    "sha256": "8fd9859b772c8562f022a8ac225ed476328148c9171d4729192966b37c2a5736",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "208": {
+    "order": 208,
+    "rows": 96,
+    "sha256": "878e561cb40009108b0c354d37813890d08055a379e62300a5cd604ae570f842",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "260": {
+    "order": 260,
+    "rows": 32,
+    "sha256": "6a9a675a8b60bd667a4e20f095c14226205fbcfb45bbf8089c7804465dbef657",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "280": {
+    "order": 280,
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "320": {
+    "order": 320,
+    "rows": 256,
+    "sha256": "a536892cde8b3d842d4c3f7eddc52ecdd97d296900e1e79f3af6c8ed5f19648b",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  },
+  "242": {
+    "order": 242,
+    "rows": 2992,
+    "sha256": "b3d37d580a82e8d88c2e644d9539b14eaeedd7f96ad682261b7b78f4c90dc323",
+    "lifts": 0,
+    "collision_pairs_on_representatives": 0,
+    "unit_orbits": 0
+  }
+}

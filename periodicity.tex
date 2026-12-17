@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{09635C}
+\definecolor{ink}{HTML}{192434}
+\definecolor{muted}{HTML}{46576A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Eventual periodicity of affine class counts for circulant weighing matrices of twice odd order},
+pdfauthor={Luis Barbier (FRONTIER)},pdfsubject={Combinatorial designs and cyclic autocorrelation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{accent}\bfseries F R O N T I E R}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}COMBINATORIAL DESIGNS \quad / \quad CLASS COUNTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Luis Barbier \quad $\cdot$ \quad 17 December 2026}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CW}{\mathrm{CW}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\U}{\mathcal U}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\ph}{\varphi}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\begin{document}
+\color{ink}
+{\fontsize{21}{25}\selectfont\bfseries Eventual periodicity of affine class counts for circulant weighing matrices of twice odd order\par}
+\vspace{2mm}
+{\sffamily\small\color{muted} Luis Barbier (FRONTIER) \quad $\cdot$ \quad 17 December 2026 \quad $\cdot$ \quad Preprint\par}
+\vspace{4mm}
+\textbf{\color{accent}Abstract.}
+Fix an integer $s\ge 2$. For odd $w$ coprime to $s$, we count proper circulant weighing matrices of order $2w$ and weight $s^2$ up to affine transformations of the first row and a global sign. The count is eventually periodic in $w$, as is the count when alternating signs are also allowed. We give an effective period and an orbit formula. For $s=2a$ the formula uses only proper rows of weight $a^2$ at finitely many odd orders. For odd $s$ the count eventually vanishes. A separate local argument gives exact counts from the first exponent in fourteen explicit families, including $27\,702$ affine classes at every order $254\cdot 173^j$ and weight $256$, for $j\ge 1$.
+
+\sect{The question}
+
+Write a row on $C_n=\Z/n\Z$ as $X=\sum_i X_i e_i$, using $e_i e_j=e_{i+j}$ and $e_i^*=e_{-i}$. A $\CW(n,k)$ corresponds to a row with entries in $\{0,1,-1\}$ satisfying $XX^*=ke_0$. Evaluation at the trivial character shows that $k$ is a square. We call a row \emph{proper} when the differences of its occupied indices generate $C_n$. This includes the one-point row on $C_1$.
+
+An affine class permits a translation, multiplication of the indices by a unit and a global sign. For even $n$ we also consider an extended class, allowing $X_i\mapsto(-1)^iX_i$. These are equivalences of cyclic rows. We do not identify matrices under arbitrary signed row and column permutations.
+
+\begin{theorem}\label{main}
+Fix $s\ge 2$ and let $w$ run through the odd positive integers coprime to $s$. For $2w>2^{s^2-1}$ the following hold for proper $\CW(2w,s^2)$.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item If $s$ is odd, there are none.
+\item If $s=2a$, existence is equivalent to existence of a $\CW(w,a^2)$, with no properness requirement at order $w$. Set
+\[
+ b=2^{a^2-1},\qquad L=\lcm(1,\ldots,b),\qquad M=L\rad(L).
+\]
+Both class counts depend only on $\gcd(w,M)$. Here $\rad(1)=1$.
+\end{itemize}
+\end{theorem}
+
+In particular the counts, set to zero outside the stated domain of $w$, have an eventual period dividing $\lcm(2s,M)$ in the even-$s$ case. This bound is intended for effectiveness. The smaller periods coming from the actual base rows are preferable for computation.
+
+\newpage
+\sect{A support bound and the two projections}
+
+Leung and Schmidt developed the orthogonal-family framework in \cite{LS11}. Their later work \cite{LSsmall}, especially Theorems 4, 13 and 18, gives the bound $2^{k-1}$ and a method based on equal differences. Example 5 there already gives a related doubling construction using two copies of one row. We use these ideas for a counting problem. We include the needed specialization to make the order threshold explicit and the dependence on coprimality clear.
+
+\begin{lemma}\label{order}
+Let $Y$ be an integral row on $C_m$ with $YY^*=t^2e_0$, $t>0$ and $\gcd(m,t)=1$. If it has $l$ occupied indices, their differences generate a subgroup of order at most $2^{l-1}$.
+\end{lemma}
+
+\begin{proof}
+Label the occupied indices $x_1,\ldots,x_l$. Consider the homogeneous linear system on heights $h_i$ given by
+\[
+ h_i-h_j=h_k-h_f\quad\text{whenever}\quad x_i-x_j=x_k-x_f \ \text{in }C_m.
+\]
+Only constant rational heights are possible. To see this, clear denominators and put
+\[
+ F(z)=\sum_{i=1}^{l}Y_{x_i} e_{x_i} z^{h_i}.
+\]
+Extending the star by $z^*=z^{-1}$ gives $FF^*=t^2e_0$. At each displacement every pair contributes the same power of $z$, so all original cancellations persist. At any character of $C_m$ the resulting Laurent polynomial is a single monomial of coefficient magnitude $t$. Otherwise its two extreme terms give a nonzero coefficient at the largest positive displacement in the product with its star.
+
+For a height level let $N$ count characters whose monomial has this exponent. Parseval gives squared norm $t^2N/m$ for the row at that level. This is an integer, so $m\mid N$. Each nonempty level has $N>0$, so there is only one.
+
+Fix $h_1=0$. Select $l-1$ independent equations, obtaining a square integral matrix of nonzero determinant $\Delta$. The vector $(x_i-x_1)_{i>1}$ satisfies this system modulo $m$, so the adjugate shows that $\Delta$ kills every support difference. For the bound, expand the determinant by writing each row as a difference of two directed incidence rows with the first column deleted. Every resulting determinant is $0$ or $\pm1$. Indeed, expand a row with at most one nonzero entry, or use the zero row sums when all rows have two. This gives $\abs{\Delta}\le 2^{l-1}$ and proves the assertion, including $l=1$ by the empty determinant.
+\end{proof}
+
+Now take $n=2w$ as in Theorem~\ref{main}. Identify $C_{2w}$ with $C_2\times C_w$. Write $P,Q$ for the even and odd layers and set $A=P+Q$, $B=P-Q$. Both satisfy the same autocorrelation equation of weight $s^2$ on $C_w$. Conversely these equations imply the original one by the two characters of $C_2$, provided the inverse row is ternary.
+
+\newpage
+\sect{Splitting at large order}
+
+\begin{proposition}\label{split}
+If $X$ is proper and $2w>2^{s^2-1}$, the projected rows $A,B$ are even and have disjoint supports. In particular $s=2a$ and their halves are ternary rows of weight $a^2$.
+\end{proposition}
+
+\begin{proof}
+Use the height system of Lemma~\ref{order} on the $s^2$ occupied positions of $X$. If it had only constant solutions, the same determinant argument would bound the order of its support differences by $2^{s^2-1}$. Properness would contradict the hypothesis. Thus a nonconstant integral height assignment exists.
+
+Form $F(z)$ as before. For each of the two characters of $C_2$ separately, evaluate the remaining $C_w$ coordinate at its $w$ characters. Each evaluation is again one monomial of coefficient magnitude $s$. For a fixed sign and a fixed height level, the sum of squares of the \emph{projected} integral row at this level equals $s^2N/w$, where $N$ of the $w$ characters give that level. Coprimality implies $N=0$ or $N=w$. Each sign therefore selects a single height level.
+
+A level missed by both signs would have both projections zero, so it would be empty. Nonconstancy now implies exactly two nonempty levels, one for each sign. On the first level the two layers are equal and on the second they are opposite. Thus an occupied residue at either level uses both positions over that residue. The levels have disjoint supports over $C_w$, and the nonzero projected values are $\pm2$. This proves the proposition.
+\end{proof}
+
+\textbf{Normalization.}
+Change the sign of $X$ and, if necessary, translate it by $w$ to arrange that both projections sum to $s$. A translation by $w$ interchanges $P$ and $Q$, changing only the sign of $B$. For a row $Y$ on $C_w$ of sum $t$ coprime to $w$, the moment $\sum_i iY_i\bmod w$ changes by $jt$ under a translation by $j$. It therefore vanishes at a unique origin. Call this the centered translate. Multiplication by a unit preserves centering.
+
+For $s=2a$, use the remaining even translations to center $A/2$. Exactly one translate of any positive-sum row has both this property and positive alternating sum. Its full orbit under translations has size $2w$, since a stabilizing translation must be even and zero modulo $w$. Each of $A/2$ and $B/2$ has a well-defined centered form.
+
+\textbf{Intrinsic order.}
+If the differences of a support generate the subgroup of order $u$ in $C_w$, all occupied indices are congruent modulo $w/u$. Centering and invertibility of the sum force that common residue to be zero. Dividing the indices by $w/u$ gives a proper centered row on $C_u$. Write $I_u$ for the inverse embedding $i\mapsto (w/u)i$. Lemma~\ref{order} bounds $u$ by $b$ for a ternary row of weight $a^2$.
+
+\newpage
+\sect{The exact orbit formula}
+
+For each $u\mid w$, let $\B_u$ be the set of all centered proper ternary rows on $C_u$ of weight $a^2$ and sum $a$. Set $b_u=\abs{\B_u}$. Take an \emph{ordered} pair of orders $u,v$ with both sets nonempty and put
+\[
+ d=\lcm(u,v),\qquad R=w/d,\qquad
+ D=\prod_{\substack{p\mid d\\p\nmid R}}p^{v_p(d)},\qquad E=d/D .
+\]
+Then $R>1$, since $d\le b^2<w$ under the hypothesis of Theorem~\ref{main}. The integer $D$ is coprime to $ER$ and every prime of $E$ divides $R$.
+
+\begin{proposition}\label{parameters}
+Normalized proper rows correspond bijectively to the choices
+\[
+ U\in\B_u,\quad V\in\B_v,\quad j\in C_w,\quad \gcd(j,R)=1
+\]
+over all such ordered pairs. The projections are
+\[
+ A=2I_u(U),\qquad B=2e_j I_v(V).
+\]
+In particular the number of positive-sum proper rows is
+\[
+ 2w\sum_{u,v} b_u b_v\,D\ph(ER).
+\]
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{split} and normalization give the indicated projections. The intrinsic orders and the moment of $B/2$ uniquely recover $u,v,j$, hence both base rows. In $C_w$ the differences within the two supports generate together the subgroup of order $d$. A cross-difference gives the additional residue $j$ modulo $R$. Thus the differences generate $C_w$ exactly when $\gcd(j,R)=1$.
+
+Conversely this condition places the two supports in distinct cosets of the subgroup of order $d$. Consequently $P=(A+B)/2$ and $Q=(A-B)/2$ are ternary. The two character equations give the required autocorrelation. Every occupied residue occurs on both layers, so the support differences also generate the order-two factor. This proves properness. The possible $j$ have an arbitrary coordinate modulo $D$ and a unit coordinate modulo $ER$. Finally undo the normalization of the translation.
+\end{proof}
+
+This proves the existence assertion of Theorem~\ref{main}. Any row at weight $a^2$ on $C_w$ gives a centered intrinsic base row after a possible sign change. Use this same row twice with $j=1$. The converse follows by taking $A/2$.
+
+\textbf{Why the orders are intrinsic.}
+If the same base could be entered at multiple orders, the sum would overcount. Requiring the smaller rows to be proper makes each order canonical. In particular this counts the two projections separately even when their intrinsic orders differ.
+
+\newpage
+\sect{Taking the quotient and proving periodicity}
+
+Let $\U(m)$ be the unit group modulo $m$, with $\U(1)$ trivial. Multiplication by a unit acts by moving an index $i$ to $gi$. To obtain an affine class from Proposition~\ref{parameters}, normalize $j$ to be $1$ modulo $ER$ by multiplying by a unit of $C_w$. This is possible by the Chinese remainder theorem. The remaining transformations are precisely $\U(D)$, acting as the identity modulo $ER$.
+
+For each ordered pair of orders form
+\[
+ \T_{u,v}=\B_u\times\B_v\times C_D .
+\]
+The third coordinate $z$ is the residue of $j$ modulo $D$. A unit $g$ of $D$ acts on $z$ by multiplication. On each row it acts by the unit which is $g$ modulo $D$ and $1$ modulo $E$, reduced to the intrinsic order of that row. Hence the number of affine classes is
+\[
+ \sum_{u,v}\abs{\T_{u,v}/\U(D)}.
+\]
+
+For extended classes, apply an additional involution on this disjoint union of orbit sets. Write $\iota$ for the unit equal to $1$ modulo $D$ and $-1$ modulo $E$. The map is
+\[
+ (U,V,z)\longmapsto(\iota V,\iota U,-z)\quad\text{in }\T_{v,u}.
+\]
+Indeed alternating signs swap $A$ and $B$. Recentering the first projection by an even translation changes the relative shift to $-j$. Multiplication by the unit equal to $-1$ modulo $ER$ and $1$ modulo $D$ restores the normalization of that shift and acts on the bases as $\iota$. This map commutes with the residual unit action and squares to the identity. It pairs ordered components with unequal intrinsic orders.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+All base orders divide $L$. Knowing $\gcd(w,M)$ tells us which base orders divide $w$. For every prime $p\mid d$ it also tells us whether $v_p(w)>v_p(d)$, since $v_p(M)=v_p(L)+1$. This determines $D$ and $E$. The two actions just described use only the base data and these divisors. The orbit counts therefore have the claimed dependence.
+\end{proof}
+
+\textbf{A smaller period.}
+One may replace $L$ by the least common multiple of just those $u\le b$ coprime to $2s$ for which $\B_u$ is nonempty, with empty least common multiple one. This produces the same counts on the stated domain. The class counts stabilize along $w=mq^j$ with fixed $m,q$ whenever these orders remain admissible. The number of individual rows need not stabilize.
+
+\newpage
+\sect{Local criteria for the first exponent}
+
+The threshold in Theorem~\ref{main} is large. We now classify examples much earlier. We use the contracted multiplier theorem of McFarland as stated in \cite[Theorem 4.1]{AGZ}. For an integral row $Y$ of weight $s^2$ on $C_w$ with $\gcd(w,s)=1$, every member of
+\[
+ H=\bigcap_{p\mid s}\langle p\rangle\ \subseteq\ \U(w)
+\]
+is a multiplier. Here and below $p$ runs over prime divisors. Once the sum is positive and the row is centered, a multiplier fixes it exactly by the moment argument. Two proofs of the multiplier step are included in the repository.
+
+\begin{lemma}\label{local}
+Let $w=qr$ with $q$ an odd prime, $r>1$ odd and $\gcd(w,s)=1$. All centered integral projections of weight $s^2$ and sum $s$ are supported on the subgroup of order $q$ if either of the following holds.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $r=q^j$ with $j\ge1$, $q>s$ and $\ord_{q^2}(p)=q\,\ord_q(p)$ for every prime $p\mid s$.
+\item $r=\ell^j$ with $\ell\ne q$ an odd prime, $j\ge1$, and the image of $H$ modulo $\ell$ has more than $s(s+1)/2$ elements.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the first case each $\langle p\rangle$ contains the full subgroup of units congruent to $1$ modulo $q$. Indeed $p^{\ord_q(p)}$ is congruent to $1$ modulo $q$ but not modulo $q^2$. Raising it to $q$ increases the valuation of its difference from $1$ by exactly one, by the binomial theorem and oddness of $q$. This gives the full order $q^j$ of that subgroup.
+
+Suppose an occupied index has $q$-adic valuation $f<j$. Its orbit under these units fills the entire residue class of that index modulo $q^{f+1}$ in $C_w$. All $q^{j-f}$ entries there are equal. Their sum has magnitude at least $q>s$, contradicting the norm bound on the projection to $C_{q^{f+1}}$. Thus every occupied index is a multiple of $q^j$.
+
+In the second case any index not divisible by $r$ has additive order divisible by $\ell$. Its orbit therefore has at least as many elements as the image of $H$ modulo $\ell$. But each nonzero orbit of coefficient $y$ consumes at least one unit per index in one of the two nonnegative integer sums
+\[
+ \sum_iY_i(Y_i+1)/2=s(s+1)/2,\qquad
+ \sum_iY_i(Y_i-1)/2=s(s-1)/2 .
+\]
+Neither budget allows so large an orbit.
+\end{proof}
+
+\newpage
+\sect{Explicit families}
+
+Assume Lemma~\ref{local} and $s=2a$ with $a>1$. For properness the two centered projections must be positioned in different cosets of the subgroup of order $q$, since $r>1$. Equality of the two parities at each index forces both projections to be even. Their halves have weight $a^2>1$, so their intrinsic orders must equal $q$. The proof of Proposition~\ref{parameters} now applies directly with $u=v=d=q$ and $R=r$, without any lower bound on $w$ beyond the local hypotheses.
+
+Put $b_q=\abs{\B_q}$ and let $f(g)$ count the members of $\B_q$ fixed by $g\in\U(q)$. The number of positive-sum proper rows is $2w\,q\ph(r)b_q^2$ in either case. For $r=q^j$, the affine and extended counts are respectively
+\[
+ A_1=b_q^2,\qquad E_1=b_q(b_q+1)/2 .
+\]
+Here $D=1$. The involution on ordered pairs fixes the $b_q$ pairs in which the second row is the index reversal of the first.
+
+For $r=\ell^j$ with $\ell\ne q$, we have $D=q$. The counts are
+\[
+ A_2=b_q^2+\frac{\sum_g f(g)^2}{q-1},\qquad
+ E_2=\frac12\left(A_2+b_q+\frac{\sum_g f(g^2)}{q-1}\right).
+\]
+For the first formula, a unit fixes one shift except at the identity, which fixes all $q$. For the second, count the fixed triples of a unit composed with the swap and negation of the shift. The row pair is determined by one row fixed by $g^2$, and the shift is zero except that $g=-1$ permits all shifts. The two formulas follow by averaging fixed-point counts.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rrr@{\quad}rr@{\qquad}rr}
+\toprule
+&&&\multicolumn{2}{c}{$r=q^j$}&\multicolumn{2}{c}{$r=173^j$}\\
+$q$ & $s^2$ & $b_q$ & $A_1$ & $E_1$ & $A_2$ & $E_2$\\
+\midrule
+7   & 16  & 2   & 4 & 3 & 6 & 5\\
+13  & 36  & 8   & 64 & 36 & 80 & 46\\
+31  & 64  & 12  & 144 & 78 & 168 & 92\\
+31  & 100 & 20  & 400 & 210 & 440 & 232\\
+71  & 100 & 56  & 3\,136 & 1\,596 & 3\,360 & 1\,712\\
+73  & 256 & 8   & 64 & 36 & 72 & 41\\
+127 & 256 & 162 & 26\,244 & 13\,203 & 27\,702 & 13\,941\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each line concerns order $2qr$ at the indicated weight. Both pairs of columns apply at \emph{every} exponent $j\ge1$. The verification of the finite constants follows on the next page.
+
+\newpage
+\sect{Checking the constants}
+
+For the $q$-power column, direct modular exponentiation verifies the hypothesis of Lemma~\ref{local} for each prime dividing $s$. For the other column, each of $2,3,5$ has order $172$ modulo $173$. For each relevant $p$, the subgroup generated by $p^{\ord_q(p)}$ acts trivially modulo $q$ and its image modulo $173$ has order
+\[
+ 172/\gcd(172,\ord_q(p)).
+\]
+This is $172$ in every case except $q=13$, $p=2$, where it is $43$. The same lower bounds on the common image hold for every $j$. Indeed $\U(173^j)$ is cyclic with reduction kernel of order $173^{j-1}$. Each subgroup contains the subgroup of order equal to its image size, and these subgroups are nested here. Thus the intersection maps onto at least $43$ elements at $q=13$ and $172$ elsewhere. These exceed the respective bounds $21$ and at most $136$.
+
+The small computation in \texttt{families.py} classifies the centered base rows. In each line $a$ is a prime power, say a power of $p$. Centering implies invariance under $p$. After choosing the entry at zero there must be exactly $a(a+1)/2$ positive and $a(a-1)/2$ negative entries in the whole row. Assign the remaining signs by full nonzero orbits of $\langle p\rangle$. Some nonzero orbit is positive as $a>1$, so a unit can move one such orbit to the orbit of $1$. Test the correlations at representatives of the nonzero orbits under $\langle p,-1\rangle$. Restore all unit images, remove duplicates and check all shifts of every resulting row directly. Counting fixed rows then gives the table. The code also constructs and checks one example in each family at $j=1$.
+
+\textbf{Scope and attribution.}
+The construction of proper examples in many of these orders and the basic support and multiplier techniques predate this note. See the \href{https://dmgordon.org/circulant-weighing-matrices/}{La Jolla catalogue maintained by D. M. Gordon} and the references below. The purpose here is to identify exactly which ordered pairs and relative shifts count, to prove the periodicity statement, and to give reproducible orbit counts. No priority claim or external review is implied.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{AGZ} K. T. Arasu, D. M. Gordon and Y. Zhang. \href{https://arxiv.org/abs/1908.08447v3}{New nonexistence results on circulant weighing matrices}. See especially Theorem 4.1.
+\bibitem{LS11} K. H. Leung and B. Schmidt. \href{https://doi.org/10.1016/j.jcta.2010.10.004}{Finiteness of circulant weighing matrices of fixed weight}. J. Combin. Theory Ser. A 118 (2011), 908--919. Theorem 2.4 and Lemma 5.5.
+\bibitem{LSsmall} K. H. Leung and B. Schmidt. \href{https://doi.org/10.1016/j.jcta.2017.08.016}{Structure of group invariant weighing matrices of small weight}. J. Combin. Theory Ser. A 154 (2018), 114--128. Theorems 4, 13 and 18, Example 5.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,11 @@
+n,k,argument,support_gcd,reduced_order,normalized_rows,affine_classes
+348,49,direct,4,87,8,2
+438,64,parity,6,73,8,1
+438,64,parity,3,146,48,6
+522,49,parity,6,87,8,2
+627,49,direct,11,57,24,2
+730,64,parity,10,73,8,1
+730,64,parity,5,146,48,6
+762,64,parity,6,127,162,9
+762,64,parity,3,254,252,14
+870,49,parity,10,87,8,2

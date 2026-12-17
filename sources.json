@@ -1,0 +1,12 @@
+{
+  "cwm.json": {
+    "url": "https://raw.githubusercontent.com/dmgordo/circulant-weighing-matrices/27614ed6170fe2138fa05e2a40ddfda6fd782f89/cwm.json",
+    "git_blob": "cdf59053127108c4591a1e842a89cfd024a14b4e",
+    "sha256": "e07edd6cb2ca5a7fd97a15c348818f5c12d05af655c5cb880c8e3082238ee2dd"
+  },
+  "cw_open.csv": {
+    "url": "https://raw.githubusercontent.com/Generalised-Superintelligence/Circulant-Weighing-Matrices/f77835d8fcf76b713dc121c42c4807c4b11a841f/checks/gsi-r-0025/data/cw_open.csv",
+    "git_blob": "f07c4b1ef51e9f6288f8b3b51f2e94c4e83c88e3",
+    "sha256": "499094d466d6663498db0b8abb3fe117c0384548aea3dda3a0468e3ac10f63b4"
+  }
+}

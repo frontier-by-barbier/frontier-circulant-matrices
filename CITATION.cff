@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the particular manuscript or data table used."
+title: "Circulant weighing matrices. Exclusions, affine classifications and eventual periodicity"
+authors:
+  - family-names: Barbier
+    given-names: Luis
+    affiliation: FRONTIER
+version: "1.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/luixbarbier-ship-it/frontier-circulant-matrices"
+keywords:
+  - combinatorial design
+  - circulant weighing matrices
+  - cyclic autocorrelation
+  - classification
+  - nonexistence
+  - periodicity
